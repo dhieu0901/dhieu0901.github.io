@@ -255,6 +255,7 @@ trustworthy AI.
 \vspace{0.05cm}
 
 \begin{onecolentry}
+\textit{Deep Learning course project, National Economics University, team of four}
 \begin{highlights}
 \item Built encoder-decoder LSTMs (no attention, dot attention, additive attention) to forecast Hanoi's air temperature five hours ahead from ten years of hourly Open-Meteo weather data (87,672 hours, 8 variables) on a chronological 70/15/15 split.
 \item Cut the error of a persistence baseline by about 60\% (NSE 0.970, RMSE 0.915\,\textdegree C over all five hours); the attention weights stayed close to uniform and brought no measurable gain.
@@ -271,6 +272,7 @@ trustworthy AI.
 \vspace{0.05cm}
 
 \begin{onecolentry}
+\textit{Deep Learning course project, National Economics University, team of four}
 \begin{highlights}
 \item Built a CNN encoder and LSTM decoder with attention that reads the five-digit value of an electricity meter from a photo (UFPR-AMR, 2,000 images); a CNN trained from scratch on 800 images read only 6 of 800 test meters within 30 epochs, so the encoder became a fine-tuned ImageNet MobileNetV2.
 \item Attention raised exact readings from 29.6\% to 79.9\% (94.3\% digit accuracy on 800 test meters), and each digit learned to attend to its own image columns without digit bounding boxes.
@@ -304,6 +306,7 @@ trustworthy AI.
 \vspace{0.05cm}
 
 \begin{onecolentry}
+\textit{Deep Learning course project, National Economics University, team of four}
 \begin{highlights}
 \item Audited a 16,000-image dataset, removing 1,273 duplicates and building a perceptual-hash grouped split to prevent the near-duplicate leakage that would affect 6.5\% of a random test split.
 \item Compared a baseline CNN, a multi-task residual CNN, and fine-tuned MobileNetV2 (99.73\% joint accuracy on 2,203 test images), using augmentation and fine-tuning-depth ablations plus Grad-CAM, which showed the smaller models sometimes attending to the background.
