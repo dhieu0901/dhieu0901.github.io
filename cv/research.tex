@@ -1,0 +1,338 @@
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[
+    ignoreheadfoot,
+    top=1.5cm,
+    bottom=1.5cm,
+    left=1.7cm,
+    right=1.7cm,
+    footskip=0.8cm
+]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{etoolbox}
+\usepackage[
+    pdftitle={Nguyen Duong Hieu's CV},
+    pdfauthor={Nguyen Duong Hieu},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=black
+]{hyperref}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+    \usepackage{charter}
+\else
+    % XeTeX/LuaTeX (e.g. tectonic): XCharter is the OpenType version of Charter
+    \usepackage{fontspec}
+    \setmainfont{XCharter}[
+        Extension=.otf,
+        UprightFont=*-Roman,
+        BoldFont=*-Bold,
+        ItalicFont=*-Italic,
+        BoldItalicFont=*-BoldItalic
+    ]
+\fi
+
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.22cm}{0.13cm}
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+
+\newenvironment{highlights}{
+\begin{itemize}[
+    topsep=0.07cm,
+    parsep=0.03cm,
+    partopsep=0pt,
+    itemsep=0pt,
+    leftmargin=10pt
+]
+}{
+\end{itemize}
+}
+
+\newenvironment{onecolentry}{
+\begin{adjustwidth}{0.00001cm}{0.00001cm}
+}{
+\end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+\onecolentry
+\def\secondColumn{#2}
+\setcolumnwidth{\fill, 4.2cm}
+\begin{paracol}{2}
+}{
+\switchcolumn \raggedleft \secondColumn
+\end{paracol}
+\endonecolentry
+}
+
+\newenvironment{header}{
+\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.35}
+}{
+\par\kern\topsep
+}
+
+\begin{document}
+
+\newcommand{\AND}{\unskip
+    \cleaders\copy\ANDbox\hskip\wd\ANDbox
+    \ignorespaces
+}
+\newsavebox\ANDbox
+\sbox\ANDbox{$|$}
+
+\begin{header}
+    \fontsize{24pt}{24pt}\selectfont Nguyen Duong Hieu
+
+    \vspace{4pt}
+
+    \normalsize
+    \mbox{Hanoi, Vietnam}%
+    \kern 4pt\AND\kern 4pt%
+    \mbox{\href{mailto:duonghieung0901@gmail.com}{duonghieung0901@gmail.com}}%
+    \kern 4pt\AND\kern 4pt%
+    \mbox{\href{tel:+84967226557}{+84 967 226 557}}%
+    \kern 4pt\AND\kern 4pt%
+    \mbox{\href{https://dhieu0901.github.io}{Portfolio}}%
+    \kern 4pt\AND\kern 4pt%
+    \mbox{\href{https://linkedin.com/in/kidwithbigdreams}{LinkedIn}}%
+    \kern 4pt\AND\kern 4pt%
+    \mbox{\href{https://github.com/dhieu0901}{GitHub}}
+\end{header}
+
+\vspace{-0.1cm}
+
+\section{Professional Summary}
+
+\begin{onecolentry}
+A dedicated Data Science student with a strong research interest in Causal Inference and its intersection with
+Machine Learning, particularly in causal representation learning, out-of-distribution (OOD) generalization, and
+trustworthy AI.
+
+\vspace{0.05cm}
+
+\textbf{Research interests:} Causal inference and causal machine learning; causal representation learning; out-of-distribution generalization; trustworthy and probabilistic machine learning.
+\end{onecolentry}
+
+\section{Education}
+
+\begin{twocolentry}{Sept 2023 - Present}
+\textbf{National Economics University}, BS in Data Science in Economics and Business
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item GPA: 3.79/4.0
+\item Relevant coursework: Machine Learning, Deep Learning, Computer Vision, Probability \& Statistics, Optimization, Linear Algebra, Data Structures \& Algorithms
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{2020 - 2023}
+\textbf{Tran Phu High School for the Gifted}, Natural Science 1
+\end{twocolentry}
+
+\section{Experience}
+
+\begin{twocolentry}{July 2026 - Sept 2026}
+\textbf{AI Intern, Fintech \& Payment}, VinSmart Future (Vingroup)
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Developed an uplift-modeling proof of concept for targeted fintech marketing by estimating Conditional Average Treatment Effects (CATE) rather than conventional response probabilities.
+\item Built an experimentation pipeline on the Hillstrom and Criteo benchmarks, covering preprocessing, treatment-effect estimation, policy evaluation, and cost-effectiveness analysis under budget constraints.
+\item Designed a simulated A/B testing framework to evaluate whether learned targeting policies produce incremental outcomes.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{Jan 2026 - Present}
+\textbf{Student Researcher}, DAAI Lab, National Economics University
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Developed a multimodal workflow combining OCR and PhoWhisper ASR with Gemini for structured entity extraction from noisy visual and acoustic inputs.
+\item Built hybrid retrieval with Sentence-BERT, BM25, and Reciprocal Rank Fusion over a 50,000-SKU enterprise catalog.
+\item Achieved F1-scores of 0.91 on visual inputs and 0.85 on acoustic inputs, with Recall@5 of 0.93 under noisy conditions.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{Spring 2026}
+\textbf{Research Assistant}, ``Does Network Position Cause Scholarly Success?''
+\end{twocolentry}
+
+\vspace{0.04cm}
+
+\begin{onecolentry}
+\textit{With Prof. Mike Nguyen (University of Southern California) and Prof. Minh Nguyen (Florida Atlantic University)}
+\begin{highlights}
+\item Curated and structured large-scale academic collaboration networks to support causal analysis of how network position affects scholarly productivity.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{July 2024 - Jan 2026}
+\textbf{Student Researcher}, DATAOPT Lab, National Economics University
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Implemented mathematical and convex optimization algorithms, reproduced experiments from the literature, and evaluated their behavior in machine-learning settings.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{Aug 2025 - Dec 2025}
+\textbf{Teaching Assistant}, Python for Data Science \& Power BI, National Economics University
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Prepared practical exercises, explained Python and data-analysis concepts, and provided structured feedback on student submissions.
+\end{highlights}
+\end{onecolentry}
+
+\section{Publication}
+
+\begin{twocolentry}{2026}
+\textbf{Promoting circular consumption behavior: Factors influencing Vietnamese Generation Z's intention to extend the lifespan of personal electronic devices}
+\end{twocolentry}
+
+\vspace{0.04cm}
+
+\begin{onecolentry}
+\textit{Le Thu Thao, \textbf{Nguyen Duong Hieu}, Pham Phuong Trinh, Nguyen Minh Tung}\\
+22nd International Conference on Socio-economic and Environmental Issues in Development (ICSEED 2026)
+\begin{highlights}
+\item Applied PLS-SEM to 733 respondents using an integrated Theory of Planned Behavior and Push-Pull-Mooring framework.
+\end{highlights}
+\end{onecolentry}
+
+\section{Projects}
+
+\begin{twocolentry}{Nov 2026}
+\textbf{Hanoi Temperature Forecasting}
+\href{https://github.com/dhieu0901/Hanoi-Temperature-Forecasting-and-Electricity-Meter-Reading}{[GitHub]}
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Built encoder-decoder LSTMs (no attention, dot attention, additive attention) to forecast Hanoi's air temperature five hours ahead from ten years of hourly Open-Meteo weather data (87,672 hours, 8 variables) on a chronological 70/15/15 split.
+\item Cut the error of a persistence baseline by about 60\% (NSE 0.970, RMSE 0.915\,\textdegree C over all five hours); the attention weights stayed close to uniform and brought no measurable gain.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{Nov 2026}
+\textbf{Electricity Meter Reading}
+\href{https://github.com/dhieu0901/Hanoi-Temperature-Forecasting-and-Electricity-Meter-Reading}{[GitHub]}
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Built a CNN encoder and LSTM decoder with attention that reads the five-digit value of an electricity meter from a photo (UFPR-AMR, 2,000 images); a CNN trained from scratch on 800 images read only 6 of 800 test meters within 30 epochs, so the encoder became a fine-tuned ImageNet MobileNetV2.
+\item Attention raised exact readings from 29.6\% to 79.9\% (94.3\% digit accuracy on 800 test meters), and each digit learned to attend to its own image columns without digit bounding boxes.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{June - July 2026}
+\textbf{DentFlow AI: AI-Assisted Dental Booking \& Clinic Flow Platform}
+\href{https://github.com/dhieu0901/Dentflow-AI}{[GitHub]}
+\href{https://c2-app-156.vercel.app/}{[Live Demo]}
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item As primary engineer in a team of three, built guarded AI-assisted intake and adaptive booking with structured outputs, deterministic fallbacks, and conflict-safe slot allocation.
+\item Implemented deterministic clinical-order routing with room compatibility scoring, service queues, and DAG-constrained route sequencing.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.12cm}
+
+\begin{twocolentry}{Fall 2026}
+\textbf{Fresh vs.\ Spoiled Fruit Classification: Leakage-Aware CNN Evaluation}
+\href{https://github.com/dhieu0901/Fresh-and-Rotten-Fruit-Classification}{[GitHub]}
+\end{twocolentry}
+
+\vspace{0.05cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Audited a 16,000-image dataset, removing 1,273 duplicates and building a perceptual-hash grouped split to prevent the near-duplicate leakage that would affect 6.5\% of a random test split.
+\item Compared a baseline CNN, a multi-task residual CNN, and fine-tuned MobileNetV2 (99.73\% joint accuracy on 2,203 test images), using augmentation and fine-tuning-depth ablations plus Grad-CAM, which showed the smaller models sometimes attending to the background.
+\end{highlights}
+\end{onecolentry}
+
+\section{Technical Skills}
+
+\begin{onecolentry}
+\begin{highlights}
+\item \textbf{Research methods:} Causal inference, CATE/uplift modeling, DAGs, experimental design, probabilistic ML, optimization, statistical analysis
+\item \textbf{Programming and data:} Python, SQL, TypeScript, Pandas, NumPy, Scikit-learn
+\item \textbf{Machine learning:} TensorFlow/Keras, CatBoost, Optuna, SHAP, Sentence-BERT, BM25, LLMs, NLP, computer vision, OCR/ASR pipelines
+\item \textbf{Engineering tools:} Git, Docker, GitHub Actions, Next.js, React, Supabase, Streamlit, Power BI, LaTeX
+\item \textbf{Domain knowledge:} Microeconomics and macroeconomics fundamentals
+\end{highlights}
+\end{onecolentry}
+
+\section{Selected Achievements}
+
+\begin{onecolentry}
+\begin{highlights}
+\item \textbf{2026} Third Prize, University-Level Scientific Research Competition, National Economics University
+\item \textbf{2025} Top 10, Hanoi Mathematical Modeling Competition
+\item \textbf{2024} Academic Encouragement Scholarship (Excellent), National Economics University
+\item \textbf{2024} Outstanding Youth Union Member Award, National Economics University
+\item \textbf{2023} Consolation Prize, Hai Phong City Mathematics Competition
+\item \textbf{2022} IELTS 7.0
+\end{highlights}
+\end{onecolentry}
+
+\end{document}
